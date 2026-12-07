@@ -44,11 +44,12 @@ representation; a supervised contrastive loss organises transit and noise
 views, and a small classifier turns the representation into a transit-likeness
 score.
 
-This repository is the public code release of the **network and training**
-parts of DELOS.  It is meant for groups and individuals who want to use,
-retrain or extend the contrastive framework: the network, the loss, the
-checkpoint format and the two-stage training loop are here, and the data
-contract is documented so that custom training pairs can be supplied.
+This repository is the public code release (v1.0.0, 7 December 2026) of the
+**network and training** parts of DELOS.  It is meant for groups and
+individuals who want to use, retrain or extend the contrastive framework: the
+network, the loss, the checkpoint format and the two-stage training loop are
+here, and the data contract is documented so that custom training pairs can be
+supplied.
 
 | Included | Not included (team scientific core) |
 | --- | --- |
@@ -58,12 +59,15 @@ contract is documented so that custom training pairs can be supplied.
 | configuration files, documentation and an 88-test suite | trained weights and intermediate checkpoints |
 
 The simulator, detrending and search/inference modules remain part of the
-team's scientific core and are not public.  We very much welcome collaboration
-with individuals or teams interested in optimizing the underlying DELOS
-framework, extending it to other signal populations (for example, longer
-orbital periods), or applying DELOS to other faint-signal detection problems;
-the simulator, detrending and search code can be shared with collaborators on
-request.  See [docs/collaboration.md](docs/collaboration.md).
+team's scientific core and are not included in this public release.  Upon
+reasonable request, we are happy to share the simulator, light-curve
+detrending, and search code to support related research.  We very much welcome
+collaboration with individuals or teams from academia, industry, or any other
+organization who are interested in algorithm development and major scientific
+questions, including, among other topics, optimizing the underlying DELOS
+framework, extending it to other signal populations (e.g., exoplanets with
+longer orbital periods), or applying DELOS to other faint-signal detection
+problems.  See [docs/collaboration.md](docs/collaboration.md).
 
 ## Features
 

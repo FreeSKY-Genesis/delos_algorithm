@@ -3,7 +3,9 @@
 **Is the full DELOS pipeline public?**
 No.  This repository releases the network and training code.  The simulator,
 detrending and search/inference modules remain part of the team's scientific
-core; collaborations can be discussed through the corresponding authors.
+core.  Upon reasonable request, we are happy to share these components to
+support related research; please contact the authors through
+[docs/collaboration.md](collaboration.md).
 
 **Are trained weights available?**
 No.  The repository contains code only.  You can train on your own FITS pairs;
@@ -49,6 +51,7 @@ Yes.  Any folded curve of 4096 normalized values can be passed to the encoder
 or the full `DELOS` model; see the Usage section of the README.
 
 **How do I get the simulator, detrending or search code?**
-They are not public.  If you are interested in a collaboration on the framework
-or on applications to other signal populations, contact the authors listed in
-[docs/collaboration.md](collaboration.md).
+They are not public.  Upon reasonable request, we are happy to share these
+components to support related research.  If you are interested in a
+collaboration on the framework or on applications to other signal populations,
+contact the authors listed in [docs/collaboration.md](collaboration.md).
