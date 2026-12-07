@@ -26,7 +26,7 @@
   <a href="#beyond-python">Beyond Python</a> ·
   <a href="#data-format">Data format</a> ·
   <a href="#customization">Customization</a> ·
-  <a href="#scope-and-alternatives">Scope</a> ·
+  <a href="#project-goals-and-alternatives">Goals</a> ·
   <a href="#documentation">Docs</a> ·
   <a href="#testing">Testing</a> ·
   <a href="#development">Development</a> ·
@@ -351,7 +351,7 @@ To change the architecture, edit the modules directly and retrain; the
 checkpoint format stores state dictionaries, so new architectures should use a
 new architecture name.  CLI `--set` overrides are applied after the YAML file.
 
-## Scope and alternatives
+## Project goals and alternatives
 
 DELOS is released as a contrastive framework, not as a turnkey transit
 pipeline.  The network can be reused with any phase-folded representation that
