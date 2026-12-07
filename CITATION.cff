@@ -1,0 +1,46 @@
+cff-version: 1.2.0
+message: If you use the DELOS network or training code, please cite the DELOS paper.
+title: "DELOS: network and training framework for contrastive transit searches"
+type: software
+version: 1.0.0
+date-released: 2026-12-07
+license: MIT
+repository-code: "https://github.com/FreeSKY-Genesis/delos_algorithm"
+url: "https://github.com/FreeSKY-Genesis/delos_algorithm"
+abstract: >-
+  Public release of the DELOS network and training code: a one-dimensional
+  convolutional encoder, projection head and transit classifier trained with
+  supervised contrastive learning and binary cross-entropy, together with the
+  two-stage training loop, dataset loader, evaluation utilities and
+  command-line interface.  The simulator, detrending and search/inference
+  modules of the full DELOS pipeline are not part of this release.  The code is
+  intended to be reused with user-provided training pairs in the documented
+  FITS format; collaborations on the contrastive framework and on applications
+  to longer periods or other faint-signal detection problems are welcome.
+keywords:
+  - exoplanets
+  - transit detection
+  - contrastive learning
+  - deep learning
+  - Kepler
+  - time-domain astronomy
+authors:
+  - family-names: Liu
+    given-names: Qingtian
+  - family-names: Ge
+    given-names: Jian
+  - family-names: Yan
+    given-names: XingChen
+  - family-names: Willis
+    given-names: Kevin
+  - family-names: Yao
+    given-names: Xinyu
+  - family-names: Hu
+    given-names: QuanQuan
+  - family-names: Zhu
+    given-names: Jiapeng
+preferred-citation:
+  type: article
+  title: "DELOS: Contrastive deep learning for low-S/N blind transit searches in Kepler photometry"
+  journal: Astronomy & Astrophysics
+  year: 2026
