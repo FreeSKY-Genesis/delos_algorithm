@@ -1,0 +1,18 @@
+#compdef delos-train
+# zsh completion for delos-train
+
+_delos_train() {
+    _arguments -s \
+        '--train-dir[directory with training pair FITS files]:directory:_directories' \
+        '--valid-dir[directory with validation pair FITS files]:directory:_directories' \
+        '--output-dir[run directory]:directory:_directories' \
+        '--config[YAML training configuration]:file:_files' \
+        '--epochs[maximum training epochs]:epochs:' \
+        '--batch-size[pairs per training batch]:pairs:' \
+        '--device[device, e.g. cpu or cuda]:device:(cpu cuda cuda:0)' \
+        '--set[override one configuration key]:key=value:' \
+        '--quiet[suppress progress output]' \
+        '(-h --help)'{-h,--help}'[show help]'
+}
+
+_delos_train "$@"

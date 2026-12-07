@@ -12,7 +12,6 @@ whose origin you trust.
 """
 from __future__ import annotations
 
-import __main__
 import contextlib
 import threading
 from pathlib import Path
@@ -20,10 +19,11 @@ from typing import Any, Dict, Mapping, Optional, Tuple
 
 import torch
 
+import __main__
+
 from .delos import (
     DELOS,
     DELOSClassifier,
-    DELOSContrastiveModel,
     DELOSEncoder,
     FeatureExtractor,
     LinearClassifier,
@@ -81,8 +81,27 @@ def save_checkpoint(path, encoder: torch.nn.Module, classifier: torch.nn.Module,
 def load_into_model(model: DELOS, path, map_location="cpu") -> Dict[str, Any]:
     """Load a release checkpoint bundle into a DELOS model."""
     payload = torch.load(str(path), map_location=map_location, weights_only=True)
-    if not isinstance(payload, Mapping) or "encoder" not in payload:
+    if not isinstance(payload, Mapping):
         raise ValueError("not a DELOS checkpoint bundle: {}".format(path))
+    for key in ("encoder", "classifier"):
+        if key not in payload:
+            raise ValueError(
+                "checkpoint {} is missing the '{}' state dict".format(path, key)
+            )
+    version = payload.get("format_version")
+    if version is not None and version != CHECKPOINT_FORMAT_VERSION:
+        raise ValueError(
+            "unsupported checkpoint format version {} in {} (expected {})".format(
+                version, path, CHECKPOINT_FORMAT_VERSION
+            )
+        )
+    architecture = payload.get("architecture")
+    if architecture is not None and architecture != ARCHITECTURE_NAME:
+        raise ValueError(
+            "unsupported architecture {!r} in {} (expected {!r})".format(
+                architecture, path, ARCHITECTURE_NAME
+            )
+        )
     model.encoder.load_state_dict(payload["encoder"])
     model.classifier.load_state_dict(payload["classifier"])
     return dict(payload.get("metadata", {}))

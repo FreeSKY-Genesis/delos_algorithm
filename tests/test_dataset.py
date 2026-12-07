@@ -3,10 +3,9 @@ import os
 
 import pytest
 import torch
+from helpers import write_pairs_dir
 
 from delos.train.dataset import PairDataset, collate_pairs, make_loader
-
-from helpers import write_pairs_dir
 
 
 def test_dataset_length_and_item(tmp_path):

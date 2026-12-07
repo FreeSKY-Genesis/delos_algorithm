@@ -1,0 +1,48 @@
+name: Bug report
+description: Report a reproducible problem in the DELOS network or training code
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report a bug.  Please do not use this form
+        for security problems (see SECURITY.md) or for the non-public parts of
+        the DELOS pipeline (see docs/collaboration.md).
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: A clear description of the bug and what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Minimal reproduction
+      description: Commands, configuration and a few lines of code that reproduce the problem.
+      render: shell
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version or commit
+      description: Release tag or commit hash you are using.
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Python, PyTorch, operating system and hardware (CPU or GPU).
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checklist
+      options:
+        - label: I have read the documentation and the FAQ.
+          required: true
+        - label: I have searched existing issues.
+          required: true

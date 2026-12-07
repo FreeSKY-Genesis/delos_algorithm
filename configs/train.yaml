@@ -3,7 +3,7 @@
 # Values stated in the manuscript are used where it states them: 32 pairs per
 # training batch (Sect. 2.2.2), contrastive temperature 0.07 (Sect. 2.2.5),
 # 100 views per pair (Sect. 2.2.2), 4096 input bins (Sect. 2.1.3), 2048-d
-# features (Sect. 2.2.3) and 14 epochs (Appendix A.2).  The projection width of
+# features (Sect. 2.2.3) and 14 epochs (the implementation appendix).  The projection width of
 # 128 is an implementation choice.  Values the manuscript does not state (Adam,
 # learning rates, warm-up length, weight decay, early-stopping patience) are
 # reasonable defaults, not the authors' tuned values.

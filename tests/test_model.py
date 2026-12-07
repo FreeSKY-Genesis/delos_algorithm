@@ -1,5 +1,4 @@
 """Tests of the DELOS network, loss and checkpoint bundle."""
-import numpy as np
 import pytest
 import torch
 
@@ -45,7 +44,7 @@ def test_delos_forward():
     assert ((scores >= 0) & (scores <= 1)).all()
 
 
-def test_contrastive_model_normalises_projection():
+def test_contrastive_model_normalizes_projection():
     model = DELOSContrastiveModel().eval()
     with torch.no_grad():
         projected, features = model(torch.randn(4, 1, 4096))

@@ -1,10 +1,8 @@
 """Tests of the training command line interface."""
 import pytest
-import torch
+from helpers import write_pairs_dir
 
 from delos.train import cli
-
-from helpers import write_pairs_dir
 
 
 def test_parser_defaults():

@@ -11,21 +11,25 @@
   <img alt="python" src="https://img.shields.io/badge/python-3.9%2B-blue">
   <img alt="pytorch" src="https://img.shields.io/badge/PyTorch-2.x-EE4C2C">
   <img alt="license" src="https://img.shields.io/badge/license-MIT-green">
-  <img alt="tests" src="https://img.shields.io/badge/tests-35%20passing-brightgreen">
+  <img alt="tests" src="https://img.shields.io/badge/tests-88%20passing-brightgreen">
 </p>
 
 <p align="center">
   <a href="#overview">Overview</a> ·
+  <a href="#features">Features</a> ·
+  <a href="#why-the-name-delos">Name</a> ·
   <a href="#network">Network</a> ·
   <a href="#training">Training</a> ·
   <a href="#quick-start">Quick start</a> ·
   <a href="#usage">Usage</a> ·
   <a href="#installation">Installation</a> ·
+  <a href="#beyond-python">Beyond Python</a> ·
   <a href="#data-format">Data format</a> ·
   <a href="#customization">Customization</a> ·
-  <a href="#scope">Scope</a> ·
+  <a href="#scope-and-alternatives">Scope</a> ·
   <a href="#documentation">Docs</a> ·
   <a href="#testing">Testing</a> ·
+  <a href="#development">Development</a> ·
   <a href="#citation">Citation</a>
 </p>
 
@@ -51,7 +55,7 @@ contract is documented so that custom training pairs can be supplied.
 | encoder, projection head and transit classifier | simulator for synthetic transit/noise pairs |
 | supervised contrastive loss and checkpoint format | light-curve detrending pipeline |
 | two-stage training loop, dataset loader, evaluation and CLI | search and inference code (periodogram, candidate selection) |
-| configuration files, documentation and a 35-test suite | trained weights and intermediate checkpoints |
+| configuration files, documentation and an 88-test suite | trained weights and intermediate checkpoints |
 
 The simulator, detrending and search/inference modules remain part of the
 team's scientific core and are not public.  We very much welcome collaboration
@@ -61,6 +65,43 @@ orbital periods), or applying DELOS to other faint-signal detection problems;
 the simulator, detrending and search code can be shared with collaborators on
 request.  See [docs/collaboration.md](docs/collaboration.md).
 
+## Features
+
+- **Contrastive encoder for folded light curves.**  A 1D convolutional encoder
+  turns a phase-folded, normalized curve into a 2048-dimensional
+  representation, with a projection head used for supervised contrastive
+  learning.
+- **Two-stage training loop.**  The encoder and projection head are optimized
+  with the supervised contrastive loss; the classifier is trained with binary
+  cross-entropy on frozen encoder features, mirroring the manuscript.
+- **Self-contained checkpoints.**  State-dict bundles with a format version,
+  architecture name and metadata; no pickled code, no hidden weights.
+- **FITS pair dataset and loader.**  One documented pair layout, views stacked
+  per sample, a collator and a configurable DataLoader.
+- **Command line and Python API.**  `delos-train` plus a small, typed API that
+  can be embedded in other pipelines.
+- **Polyglot tooling.**  Bash, zsh and fish completions, a roff manual page, a
+  JSON Schema for configurations, a Dockerfile, a Makefile and CI.
+- **Tested rather than assumed.**  88 tests cover the network, loss,
+  checkpoints, dataset, evaluation, training, CLI, edge cases, completions,
+  man page and JSON Schema.
+
+## Why the name DELOS
+
+Δῆλος (Dēlos) means "manifest, visible, revealed".  In the myth, Leto —
+pregnant and cursed by Hera — was turned away by every land; only Delos, a
+floating island that belonged to no one, received her, and there she gave
+birth to Apollo and Artemis.  The island whose name means "the visible" became
+the birthplace of light: it is the place where what was hidden is revealed.
+
+DELOS looks for that same moment in a light curve.  A transit of a few hundred
+ppm is buried in the noise of a raw time series; in the full DELOS pipeline it
+stands out once the curve is folded, scored and searched over trial periods.  A
+hidden planet becomes visible in the same way: by finding the period at which
+the data suddenly agree.
+
+> Δῆλος (Delos) — the island where the unseen becomes visible.
+
 ## Network
 
 <p align="center">
@@ -69,10 +110,10 @@ request.  See [docs/collaboration.md](docs/collaboration.md).
 
 | Component | Architecture |
 | --- | --- |
-| Encoder | five 1D convolution blocks, 1 -> 16 -> 32 -> 64 -> 128 -> 256 channels, two Conv1d(k=5, p=2) per block, MaxPool1d(5, 2), batch normalisation, dropout 0.3; adaptive average pooling to 2048 features |
-| Projection head | 2048 -> 2048 -> 128, L2-normalised, used by the contrastive loss during training only |
-| Classifier | 2048 -> 512 -> 512 -> 1, batch normalisation and dropout, sigmoid transit-likeness score |
-| Input | [batch, 1, 4096]: phase-folded, per-curve normalised light curve |
+| Encoder | five 1D convolution blocks, 1 -> 16 -> 32 -> 64 -> 128 -> 256 channels, two Conv1d(k=5, p=2) per block, MaxPool1d(5, 2), batch normalization, dropout 0.3; adaptive average pooling to 2048 features |
+| Projection head | 2048 -> 2048 -> 128, L2-normalized, used by the contrastive loss during training only |
+| Classifier | 2048 -> 512 -> 512 -> 1, batch normalization and dropout, sigmoid transit-likeness score |
+| Input | [batch, 1, 4096]: phase-folded, per-curve normalized light curve |
 
 The network and loss live in `delos/model/`.  Checkpoints are self-contained
 state-dict bundles (`format_version`, `architecture`, encoder, classifier and
@@ -90,7 +131,7 @@ two-class softmax.  See
 Each sample is one pair of `n_views` folded light curves with a transit/noise
 label.  A training step updates both stages:
 
-1. the encoder and projection head are optimised with the supervised
+1. the encoder and projection head are optimized with the supervised
    contrastive loss over the views of each pair;
 2. the encoder features are then used to update the classifier with binary
    cross-entropy.
@@ -204,7 +245,7 @@ pip install -e ".[train]"
 | --- | --- | --- |
 | (none) | numpy, astropy, pyyaml, tqdm | reading and inspecting pair files |
 | `train` | torch | training and inference |
-| `dev` | pytest, pytest-cov | running the test suite |
+| `dev` | pytest, pytest-cov, ruff, jsonschema, matplotlib | running tests, checks and asset regeneration |
 | `all` | train + dev | development and CI |
 
 ### Docker (CPU)
@@ -216,18 +257,78 @@ docker run --rm -v "$PWD/data:/data" delos-algorithm \
     --output-dir /runs --config configs/train.yaml
 ```
 
+### Shell completions and manual page
+
+The command line ships with completions and a manual page:
+
+```bash
+# current shell
+source completions/delos-train.bash
+# zsh: fpath=($PWD/completions $fpath); autoload -Uz compinit && compinit
+# fish: mkdir -p ~/.config/fish/completions && cp completions/delos-train.fish ~/.config/fish/completions/
+
+# system-wide (bash, zsh, fish and the man page)
+sudo make install-completions install-man PREFIX=/usr/local
+
+# read the page without installing
+man ./man/delos-train.1
+```
+
+The completion files and the man page are written for the released CLI and
+checked in CI, so they cannot drift from the argument parser silently.
+
 ### Requirements
 
 * Python 3.9 or newer, Linux or macOS
 * PyTorch 2.x (CUDA is used automatically when available)
-* CPUs only for the tests; a GPU is recommended for full-size training
+* a CPU is sufficient for the tests; a GPU is recommended for full-size training
+
+## Beyond Python
+
+The repository is deliberately polyglot: Python is the training code, but the
+supporting material uses the normal formats of a maintained command-line
+project, and each format is tested against the source of truth.
+
+| Language / format | Files | Purpose |
+| --- | --- | --- |
+| Python | `delos/`, `tests/`, `examples/` | network, training loop, dataset, CLI and tests |
+| Bash / zsh / fish | `completions/` | tab completion for every `delos-train` option |
+| roff | `man/delos-train.1` | manual page for the CLI |
+| JSON Schema | `configs/train.schema.json` | validates YAML configurations before training |
+| YAML | `configs/train.yaml`, `.github/workflows/` | training configuration and CI |
+| TOML | `pyproject.toml` | packaging, extras and tool configuration |
+| Dockerfile | `Dockerfile` | reproducible CPU training image |
+| Makefile | `Makefile` | install, test, lint, assets, completions and man page |
+| Markdown | `README.md`, `docs/` | documentation and scope |
+| SVG / PNG | `assets/` | logo and network overview, generated by `scripts/make_network_figure.py` |
+
+The JSON Schema is checked against the `TrainConfig` dataclass, and the
+completions and man page are checked against the argparse definition; see
+[tests/test_tools.py](tests/test_tools.py).
+
+## Repository layout
+
+```text
+delos/
+  model/       encoder, projection head, classifier, contrastive loss, checkpoints
+  train/       FITS pair dataset, two-stage loop, evaluation, CLI
+  utils/       seeding, device selection, JSON output
+configs/       training configuration and JSON Schema
+docs/          network, training, data format, testing, consistency, FAQ, collaboration
+examples/      minimal training driver
+completions/   bash, zsh and fish completions
+man/           delos-train manual page (roff)
+scripts/       figure generation and local check script
+tests/         88-test suite (no simulator required)
+assets/        logo and network overview (PNG/SVG)
+```
 
 ## Data format
 
 Each pair file is one FITS file with a primary HDU, a labels table in HDU 1
 (two values: `(1, 1)` for a transit pair, `(0, 0)` for a noise pair) and one
 `lc1 ... lcN` column per view in HDU 2, each with 4096 float32 values
-(phase-folded and z-score normalised per curve: zero mean and unit standard
+(phase-folded and z-score normalized per curve: zero mean and unit standard
 deviation, following Sect. 2.1.4 of the paper).  Keep all views of a source in
 the same split.  The full description is in
 [docs/data_format.md](docs/data_format.md).
@@ -242,7 +343,7 @@ above.
 | --- | --- |
 | `configs/train.yaml` | data paths, batch size, epochs, learning rates, temperature, output directory |
 | `delos/train/config.py` | `TrainConfig` dataclass and YAML loading/validation |
-| `delos/train/loop.py` | two-stage optimisation loop |
+| `delos/train/loop.py` | two-stage optimization loop |
 | `delos/model/delos.py` | encoder, projection head and classifier |
 | `delos/model/losses.py` | supervised contrastive loss |
 
@@ -272,6 +373,16 @@ Collaboration on the full framework (including sharing the simulator,
 detrending and search code where appropriate) is welcome; see
 [docs/collaboration.md](docs/collaboration.md).
 
+## Project status
+
+The public repository is maintained by the DELOS team and covers the network and
+training code only.  It is stable for reuse and retraining; new work inside the
+team continues on the full pipeline (simulator, detrending, search), which is
+not public.  Bug reports, documentation fixes and extensions of the released
+code are welcome through issues and pull requests.  Collaboration proposals for
+the wider framework are handled through the corresponding authors
+(see [docs/collaboration.md](docs/collaboration.md)).
+
 ## Documentation
 
 | Document | Contents |
@@ -281,6 +392,7 @@ detrending and search code where appropriate) is welcome; see
 | [data format](docs/data_format.md) | FITS pair layout |
 | [testing](docs/testing.md) | test coverage and how to run it |
 | [paper consistency](docs/paper_consistency.md) | mapping between the manuscript and this code |
+| [FAQ](docs/faq.md) | short answers about scope, data and training |
 | [collaboration](docs/collaboration.md) | release scope and how to collaborate |
 
 ## Testing
@@ -290,11 +402,27 @@ pip install -e ".[train,dev]"
 pytest -q
 ```
 
-The suite collects 35 tests: network shapes and output ranges, the supervised
-contrastive loss, checkpoint round trips, configuration loading, the FITS pair
-dataset and loader, evaluation metrics, a full one-epoch training run, and the
-training CLI.  CI runs the suite on Ubuntu with Python 3.9 and 3.11 and builds
-the CPU Docker image.
+The suite collects 88 tests: network shapes and output ranges, the supervised
+contrastive loss, checkpoint round trips, configuration loading and validation,
+the FITS pair dataset and loader, evaluation metrics, a full one-epoch training
+run, the training CLI, malformed inputs and edge cases, shell syntax and bash
+completion, the man page, the JSON Schema and the generated SVG.  CI runs the
+suite on Ubuntu with Python 3.9 and 3.11, lints with Ruff, checks the shell
+scripts and man page, and builds the CPU Docker image.
+
+## Development
+
+```bash
+pip install -e ".[train,dev]"
+
+make check        # ruff, pytest, shell syntax, shellcheck (if installed), man page
+make lint         # ruff only
+make assets       # regenerate assets/network_overview.png and .svg
+```
+
+The test suite is designed to run on a CPU in a few minutes and does not need
+the simulator, detrending or search modules.  CI runs the same gates on Python
+3.9 and 3.11; see [docs/testing.md](docs/testing.md) for the test map.
 
 ## Citation
 
@@ -311,6 +439,20 @@ If you use the DELOS network or training code, please cite the DELOS paper
   year    = {2026}
 }
 ```
+
+## Historical names
+
+DELOS was developed under the working names ExoTracker, ExoSeeker and
+SuperContras.  All current entry points use the DELOS name; older names may
+still appear in the paper's development history and in internal notes.
+
+## Acknowledgements
+
+The supervised contrastive loss is derived from the SupContrast reference
+implementation by Yonglong Tian (MIT license).  The network and training code
+use PyTorch and astropy.  The training pairs used in the paper were generated
+with the team's simulator, which relies on the BATMAN transit model; neither the
+simulator nor BATMAN is part of this release.
 
 ## License
 

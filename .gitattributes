@@ -1,0 +1,20 @@
+# Normalise line endings and keep binary assets binary.
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.pt binary
+*.fit binary
+*.pdf binary
+
+# Mark documentation and assets so GitHub's language statistics reflect the
+# code (Python, shell, JSON, roff) rather than prose.
+docs/* linguist-documentation
+*.md linguist-documentation
+assets/* linguist-documentation
+completions/* linguist-detectable
+man/* linguist-detectable
+scripts/* linguist-detectable
+configs/*.json linguist-detectable

@@ -1,7 +1,7 @@
 """Two-stage supervised-contrastive training of DELOS.
 
 Each batch contains batch_size pairs; every pair contributes n_views light
-curves.  The encoder and projection head are optimised with the supervised
+curves.  The encoder and projection head are optimized with the supervised
 contrastive loss over the n_views representations, while the classifier is
 trained with binary cross-entropy on the raw encoder features.  This mirrors
 the training procedure described in paper Sect. 2.2.5 and 2.3.2.
@@ -101,8 +101,11 @@ def validate(model, classifier, loader, device):
 
 def train(cfg: TrainConfig, log=print) -> dict:
     """Train DELOS and return a summary of the run."""
+    cfg.validate()
     device = _device(cfg)
     set_seed(cfg.seed)
+    if str(cfg.device).startswith("cuda") and device == "cpu":
+        log("CUDA requested but not available; training on CPU")
     output_dir = Path(cfg.output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
 

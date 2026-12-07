@@ -6,7 +6,7 @@ simulator that generates them.
 """
 import argparse
 
-from delos.train import TrainConfig, load_train_config, train
+from delos.train import load_train_config, train
 
 
 def main():

@@ -1,0 +1,11 @@
+# fish completion for delos-train
+complete -c delos-train -s h -l help -d "Show help"
+complete -c delos-train -l train-dir -r -d "Directory with training pair FITS files"
+complete -c delos-train -l valid-dir -r -d "Directory with validation pair FITS files"
+complete -c delos-train -l output-dir -r -d "Run directory"
+complete -c delos-train -l config -r -d "YAML training configuration"
+complete -c delos-train -l epochs -r -d "Maximum training epochs"
+complete -c delos-train -l batch-size -r -d "Pairs per training batch"
+complete -c delos-train -l device -xa "cpu cuda cuda:0" -d "Device"
+complete -c delos-train -l set -x -d "Override one configuration key (KEY=VALUE)"
+complete -c delos-train -l quiet -d "Suppress progress output"

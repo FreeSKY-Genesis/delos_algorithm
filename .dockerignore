@@ -3,6 +3,8 @@
 tests
 assets
 scripts
+completions
+man
 runs
 data
 *.fit

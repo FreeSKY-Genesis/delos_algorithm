@@ -29,7 +29,7 @@ The validation metrics are per-view accuracy, per-pair accuracy (mean score of
 the views) and ROC AUC.  The best checkpoint is kept according to the per-view
 validation accuracy.
 
-## Optimiser and schedule
+## Optimizer and schedule
 
 The two stages use Adam with betas (0.9, 0.999), eps 1e-8 and no weight
 decay, a linear learning-rate warm-up over two epochs, and early stopping with

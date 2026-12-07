@@ -1,0 +1,29 @@
+name: Feature request
+description: Suggest an improvement or a new use of the released DELOS code
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This repository covers the DELOS network and training code.  Requests
+        for the simulator, detrending or search modules are handled through the
+        collaboration channel described in docs/collaboration.md.
+  - type: textarea
+    id: motivation
+    attributes:
+      label: Motivation
+      description: What problem would this feature solve?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: How should it work?  Mention the modules or configuration files involved.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Optional.

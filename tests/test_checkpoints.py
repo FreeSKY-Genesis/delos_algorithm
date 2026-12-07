@@ -3,8 +3,8 @@ import pytest
 import torch
 
 from delos.model import (
-    DELOS,
     CHECKPOINT_FORMAT_VERSION,
+    DELOS,
     load_delos,
     load_into_model,
     save_checkpoint,

@@ -3,12 +3,11 @@ import os
 
 import numpy as np
 import pytest
+from helpers import write_pairs_dir
 
 from delos.model import load_delos
 from delos.train import TrainConfig, train
 from delos.train.dataset import PairDataset
-
-from helpers import write_pairs_dir
 
 
 def test_dataset_shape(tmp_path):

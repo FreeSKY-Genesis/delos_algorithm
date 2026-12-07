@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/FreeSKY-Genesis/delos_algorithm/configs/train.schema.json",
+  "title": "DELOS training configuration",
+  "description": "Schema for configs/train.yaml and delos-train --config files.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["train_dir", "valid_dir"],
+  "properties": {
+    "train_dir": {"type": "string", "minLength": 1, "description": "Directory with training pair FITS files."},
+    "valid_dir": {"type": "string", "minLength": 1, "description": "Directory with validation pair FITS files."},
+    "n_views": {"type": "integer", "minimum": 1, "default": 100, "description": "Views (folded light curves) per pair."},
+    "input_bins": {"type": "integer", "minimum": 1, "default": 4096, "description": "Phase bins per folded light curve."},
+    "feature_dim": {"type": "integer", "const": 2048, "description": "Encoder feature dimension; fixed by the released architecture."},
+    "projection_dim": {"type": "integer", "minimum": 1, "default": 128, "description": "Width of the contrastive projection output."},
+    "batch_size": {"type": "integer", "minimum": 2, "default": 32, "description": "Pairs per training batch."},
+    "epochs": {"type": "integer", "minimum": 1, "default": 14, "description": "Maximum number of training epochs."},
+    "temperature": {"type": "number", "exclusiveMinimum": 0, "default": 0.07, "description": "Supervised contrastive temperature."},
+    "base_temperature": {"type": "number", "exclusiveMinimum": 0, "default": 0.07, "description": "SupContrast base temperature."},
+    "lr_contrastive": {"type": "number", "exclusiveMinimum": 0, "default": 0.00008, "description": "Learning rate for the encoder and projection head."},
+    "lr_classifier": {"type": "number", "exclusiveMinimum": 0, "default": 0.00001, "description": "Learning rate for the classifier."},
+    "weight_decay": {"type": "number", "minimum": 0, "default": 0.0},
+    "warmup_epochs": {"type": "integer", "minimum": 0, "default": 2},
+    "early_stopping_patience": {"type": "integer", "minimum": 1, "default": 5},
+    "num_workers": {"type": "integer", "minimum": 0, "default": 4},
+    "seed": {"type": "integer", "default": 0},
+    "device": {"type": "string", "minLength": 1, "default": "cuda"},
+    "output_dir": {"type": "string", "minLength": 1, "default": "runs/delos"},
+    "checkpoint_name": {"type": "string", "minLength": 1, "default": "delos.pt"},
+    "log_every": {"type": "integer", "minimum": 0, "default": 10}
+  }
+}

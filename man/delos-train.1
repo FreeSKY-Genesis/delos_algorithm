@@ -1,0 +1,76 @@
+.TH DELOS-TRAIN 1 "2026-12-07" "delos-algorithm 1.0.0" "User Commands"
+.SH NAME
+delos-train \- train the DELOS contrastive transit network
+.SH SYNOPSIS
+.B delos-train
+\-\-train-dir \fIDIR\fR
+\-\-valid-dir \fIDIR\fR
+.RI [ options ]
+.SH DESCRIPTION
+.B delos-train
+trains the DELOS network on directories of FITS pair files and writes the best
+checkpoint, a training history and a run summary to the output directory.
+Each pair file contains one transit or noise sample with a transit/noise label
+and a set of folded light-curve views; see
+.I docs/data_format.md
+for the layout.
+.PP
+The encoder and projection head are optimized with a supervised contrastive
+loss, then the classifier is trained with binary cross-entropy on the encoder
+features.  Validation reports per-view and per-pair accuracy and ROC AUC.
+.SH OPTIONS
+.TP
+.BR \-\-train-dir " " \fIDIR\fR
+Directory containing training pair FITS files (required).
+.TP
+.BR \-\-valid-dir " " \fIDIR\fR
+Directory containing validation pair FITS files (required).
+.TP
+.BR \-\-output-dir " " \fIDIR\fR
+Run directory for the checkpoint, history and summary (default: runs/delos).
+.TP
+.BR \-\-config " " \fIFILE\fR
+YAML training configuration (default: built-in defaults; see configs/train.yaml).
+.TP
+.BR \-\-epochs " " \fIN\fR
+Maximum number of training epochs.
+.TP
+.BR \-\-batch-size " " \fIN\fR
+Number of pairs per training batch (at least 2).
+.TP
+.BR \-\-device " " \fIDEVICE\fR
+Device string such as cpu, cuda or cuda:0.  Falls back to the CPU when CUDA is
+not available.
+.TP
+.BR \-\-set " " \fIKEY=VALUE\fR
+Override one configuration key; may be repeated.
+.TP
+.B \-\-quiet
+Suppress progress output.
+.TP
+.BR \-h ", " \-\-help
+Show a short help message and exit.
+.SH EXAMPLES
+.nf
+delos-train \-\-train-dir data/train \-\-valid-dir data/valid \\
+    \-\-output-dir runs/delos \-\-config configs/train.yaml
+.fi
+.PP
+.nf
+delos-train \-\-train-dir data/train \-\-valid-dir data/valid \\
+    \-\-set n_views=4 \-\-set device=cpu \-\-epochs 1
+.fi
+.SH FILES
+.TP
+.I configs/train.yaml
+Example training configuration.
+.TP
+.I configs/train.schema.json
+JSON Schema for training configurations.
+.SH SEE ALSO
+.BR python (1),
+.BR pytest (1)
+.PP
+Project home page: https://github.com/FreeSKY-Genesis/delos_algorithm
+.SH AUTHOR
+The DELOS collaboration.

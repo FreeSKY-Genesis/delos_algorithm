@@ -14,7 +14,7 @@ import argparse
 import ast
 import sys
 
-from .config import TrainConfig, load_train_config
+from .config import load_train_config
 from .loop import train
 
 
@@ -60,13 +60,17 @@ def main(argv=None):
         overrides["batch_size"] = args.batch_size
     if args.device is not None:
         overrides["device"] = args.device
-    cfg = load_train_config(args.config, overrides)
-    cfg.train_dir = args.train_dir
-    cfg.valid_dir = args.valid_dir
-    if args.output_dir is not None:
-        cfg.output_dir = args.output_dir
-    log = (lambda *a, **k: None) if args.quiet else print
-    summary = train(cfg, log=log)
+    try:
+        cfg = load_train_config(args.config, overrides)
+        cfg.train_dir = args.train_dir
+        cfg.valid_dir = args.valid_dir
+        if args.output_dir is not None:
+            cfg.output_dir = args.output_dir
+        log = (lambda *a, **k: None) if args.quiet else print
+        summary = train(cfg, log=log)
+    except (ValueError, FileNotFoundError, ImportError) as exc:
+        print("delos-train: error: {}".format(exc), file=sys.stderr)
+        return 2
     log("done: best validation view accuracy {:.4f} at epoch {}".format(
         summary["best_val_view_accuracy"], summary["best_epoch"]))
     return 0

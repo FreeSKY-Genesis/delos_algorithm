@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Collaboration and non-public pipeline modules
+    url: https://github.com/FreeSKY-Genesis/delos_algorithm/blob/main/docs/collaboration.md
+    about: The simulator, detrending and search code are not public; see how to get in touch.
+  - name: Paper and data format
+    url: https://github.com/FreeSKY-Genesis/delos_algorithm/blob/main/docs/data_format.md
+    about: Pair format and the training data contract.

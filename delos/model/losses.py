@@ -3,7 +3,7 @@
 Ported from the SupContrast reference implementation:
 
     Yonglong Tian, "Supervised Contrastive Learning" (2020)
-    https://github.com/HobbitLong/SupContrast  (MIT licence)
+    https://github.com/HobbitLong/SupContrast  (MIT license)
 
 The only changes are that the device is inferred from the input tensors and a
 zero-positive edge case is guarded.
@@ -20,6 +20,10 @@ class SupConLoss(nn.Module):
     def __init__(self, temperature: float = 0.07, contrast_mode: str = "all",
                  base_temperature: float = 0.07) -> None:
         super().__init__()
+        if temperature <= 0 or base_temperature <= 0:
+            raise ValueError("temperature and base_temperature must be positive")
+        if contrast_mode not in ("all", "one"):
+            raise ValueError("contrast_mode must be 'all' or 'one'")
         self.temperature = float(temperature)
         self.contrast_mode = str(contrast_mode)
         self.base_temperature = float(base_temperature)
@@ -72,8 +76,13 @@ class SupConLoss(nn.Module):
         )
         mask = mask * logits_mask
 
-        exp_logits = torch.exp(logits) * logits_mask
-        log_prob = logits - torch.log(exp_logits.sum(dim=1, keepdim=True))
+        # Normalise with log-sum-exp over the off-diagonal entries.  Explicit
+        # exp() followed by log() underflows when the largest logit is the
+        # masked self-similarity, which can happen for unnormalised features.
+        masked_logits = logits.masked_fill(logits_mask == 0, float("-inf"))
+        has_negative = logits_mask.sum(dim=1, keepdim=True) > 0
+        masked_logits = masked_logits.masked_fill(~has_negative, 0.0)
+        log_prob = logits - torch.logsumexp(masked_logits, dim=1, keepdim=True)
 
         positive_counts = mask.sum(dim=1)
         positive_counts = torch.where(positive_counts < 1e-6,

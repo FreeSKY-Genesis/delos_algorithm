@@ -46,26 +46,27 @@ def main():
         ax.text(x + w / 2, y + h - 0.78, subtitle, ha="center", va="center",
                 fontsize=8.3, color="#24292f", zorder=3, linespacing=1.4)
 
-    box(0.35, 1.05, 2.1, 1.65, "Input", "phase-folded curve\n4096 bins, normalised", GREY)
+    box(0.35, 1.05, 2.1, 1.65, "Input", "phase-folded curve\n4096 bins, normalized", GREY)
     box(3.0, 1.05, 3.2, 1.65, "Encoder", "5 conv blocks\n1 -> 16 -> ... -> 256 channels", TEAL)
     box(6.75, 1.05, 2.1, 1.65, "Features", "adaptive average pool\n2048-d vector", NAVY)
     box(9.4, 2.15, 2.25, 0.95, "Classifier", "2048 -> 512 -> 512 -> 1\nsigmoid score", ORANGE)
-    box(9.4, 0.35, 2.25, 0.95, "Projection head", "2048 -> 2048 -> 128\nL2-normalised, training only", TEAL)
+    box(9.4, 0.35, 2.25, 0.95, "Projection head", "2048 -> 2048 -> 128\nL2-normalized, training only", TEAL)
 
-    for x in (2.75, 6.5, 9.25):
+    for x in (2.75, 6.5):
         ax.annotate("", xy=(x + 0.20, 1.875), xytext=(x, 1.875),
                     arrowprops=dict(arrowstyle="-|>", color=GREY, lw=1.6))
-    ax.annotate("", xy=(10.45, 2.15), xytext=(8.95, 1.95),
+    ax.annotate("", xy=(9.38, 2.62), xytext=(8.95, 1.95),
                 arrowprops=dict(arrowstyle="-|>", color=ORANGE, lw=1.2))
-    ax.annotate("", xy=(10.45, 1.30), xytext=(8.95, 1.75),
+    ax.annotate("", xy=(9.38, 1.00), xytext=(8.95, 1.75),
                 arrowprops=dict(arrowstyle="-|>", color=TEAL, lw=1.2))
 
     ax.text(5.9, 0.55, "trained with supervised contrastive loss over the views of each pair",
             ha="center", fontsize=9, color="#57606a")
-    fig.savefig(os.path.join(ASSETS, "network_overview.png"), bbox_inches="tight",
-                pad_inches=0.08)
+    for extension in ("png", "svg"):
+        path = os.path.join(ASSETS, "network_overview.{}".format(extension))
+        fig.savefig(path, bbox_inches="tight", pad_inches=0.08)
+        print("wrote", path)
     plt.close(fig)
-    print("wrote", os.path.join(ASSETS, "network_overview.png"))
 
 
 if __name__ == "__main__":

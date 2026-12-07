@@ -4,21 +4,20 @@ This is the DELOS reference network:
 
 * encoder: five 1D convolution blocks (1 -> 16 -> 32 -> 64 -> 128 -> 256
   channels), each block containing two Conv1d(kernel=5, padding=2) layers,
-  a MaxPool1d(5, stride=2), batch normalisation and spatial dropout; the
+  a MaxPool1d(5, stride=2), batch normalization and dropout; the
   flattened feature map is adaptively pooled to 2048 values;
-* contrastive projection head: 2048 -> 2048 -> 128 with an L2-normalised
+* contrastive projection head: 2048 -> 2048 -> 128 with an L2-normalized
   output (used only during training);
 * classifier: three fully connected layers (2048 -> 512 -> 512 -> 1 with
-  batch normalisation, dropout and a sigmoid transit score).  The manuscript
+  batch normalization, dropout and a sigmoid transit score).  The manuscript
   writes the equivalent two-class softmax form (2048 -> 512 -> 512 -> 2); this
-  implementation uses the equivalent single-logit sigmoid parametrisation.
+  implementation uses the equivalent single-logit sigmoid parameterization.
 
 Input contract: float32 arrays of shape [batch, 1, 4096] holding phase-folded,
-binned and per-curve z-score-normalised light curves.
+binned and per-curve z-score-normalized light curves.
 """
 from __future__ import annotations
 
-import torch
 import torch.nn as nn
 from torch import Tensor
 from torch.nn import functional as F
@@ -79,6 +78,12 @@ class DELOSEncoder(nn.Module):
             x = x.view(x.shape[0], 1, -1)
         if x.ndim != 3 or x.shape[1] != 1:
             raise ValueError("expected input of shape [batch, 1, input_bins]")
+        if x.shape[-1] != self.input_bins:
+            raise ValueError(
+                "expected {} phase bins per light curve, got {}".format(
+                    self.input_bins, x.shape[-1]
+                )
+            )
         features = self.fc_global(x)
         features = features.reshape(features.shape[0], -1)
         return self.avgpool(features.unsqueeze(1)).squeeze(1)

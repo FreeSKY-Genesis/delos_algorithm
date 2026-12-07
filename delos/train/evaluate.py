@@ -40,7 +40,7 @@ def predict_scores(model, classifier, loader, device="cpu"):
         scores = scores.reshape(n_views, -1)
         view_scores.append(scores)
         pair_scores.append(scores.mean(axis=0))
-        labels.append(np.repeat(batch_labels.numpy(), 1))
+        labels.append(batch_labels.numpy())
     if not pair_scores:
         return np.empty(0), np.empty(0), np.empty(0)
     return (np.concatenate(view_scores, axis=1),

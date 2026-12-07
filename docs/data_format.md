@@ -9,8 +9,8 @@ Training reads one FITS file per pair.  Each file has three HDUs:
 | 2 | one column per view: `lc1 ... lcN`, each with 4096 float32 values |
 
 Every view is one phase-folded light curve binned to 4096 phase bins and
-normalised per curve to zero mean and unit standard deviation (the z-score
-normalisation of Sect. 2.1.4 of the paper).  The training loop
+normalized per curve to zero mean and unit standard deviation (the z-score
+normalization of Sect. 2.1.4 of the paper).  The training loop
 reads the first label value as the pair class and expects `n_views` columns
 matching `configs/train.yaml`.
 
