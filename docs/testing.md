@@ -23,5 +23,6 @@ The suite collects 88 tests:
 | tests/conftest.py, tests/helpers.py | import paths and plain-astropy FITS pair writer |
 
 The tests do not require the simulator, detrending or search modules.  CI runs
-the suite on Ubuntu with Python 3.9 and 3.11, runs Ruff and ShellCheck, checks
-the man page and builds the CPU Docker image.
+the suite on Ubuntu with Python 3.9 and 3.11, installs fish for the completion
+syntax test, runs Ruff and ShellCheck, checks the man page and builds the CPU
+Docker image.

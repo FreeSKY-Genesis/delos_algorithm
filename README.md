@@ -405,10 +405,11 @@ pytest -q
 The suite collects 88 tests: network shapes and output ranges, the supervised
 contrastive loss, checkpoint round trips, configuration loading and validation,
 the FITS pair dataset and loader, evaluation metrics, a full one-epoch training
-run, the training CLI, malformed inputs and edge cases, shell syntax and bash
-completion, the man page, the JSON Schema and the generated SVG.  CI runs the
-suite on Ubuntu with Python 3.9 and 3.11, lints with Ruff, checks the shell
-scripts and man page, and builds the CPU Docker image.
+run, the training CLI, malformed inputs and edge cases, shell syntax (bash,
+zsh and fish), bash completion behavior, the man page, the JSON Schema and the
+generated SVG.  CI runs the suite on Ubuntu with Python 3.9 and 3.11, installs
+fish for the completion checks, lints with Ruff, checks the man page, and
+builds the CPU Docker image.
 
 ## Development
 
