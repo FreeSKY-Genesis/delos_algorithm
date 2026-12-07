@@ -29,7 +29,7 @@ class TrainConfig:
     n_views: int = 100                 # paper Sect. 2.2.2
     input_bins: int = 4096             # paper Sect. 2.1.3
     feature_dim: int = 2048            # paper Sect. 2.2.3
-    projection_dim: int = 128          # released checkpoint
+    projection_dim: int = 128          # implementation choice
 
     # optimisation
     batch_size: int = 32               # pairs per batch (paper Sect. 2.2.2)

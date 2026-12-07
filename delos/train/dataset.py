@@ -1,8 +1,9 @@
 """Dataset for DELOS training pairs.
 
 Each FITS file holds one pair: HDU 1 carries a two-value label array and
-HDU 2 carries n_views columns (lc1 ... lcN), each a 4096-bin normalised folded
-light curve.  The loader returns the list of views and the class label, which
+HDU 2 carries n_views columns (lc1 ... lcN), each a 4096-bin folded light
+curve normalised to zero mean and unit standard deviation (the z-score
+normalisation of Sect. 2.1.4 of the paper).  The loader returns the list of views and the class label, which
 is what the two-stage training loop expects.
 """
 from __future__ import annotations
@@ -68,7 +69,7 @@ def collate_pairs(batch):
     return images, labels
 
 
-def make_loader(root_dir: str, *, batch_size: int = 128, n_views: int = 100,
+def make_loader(root_dir: str, *, batch_size: int = 32, n_views: int = 100,
                 shuffle: bool = True, num_workers: int = 4):
     dataset = PairDataset(root_dir, expected_views=n_views)
     return DataLoader(

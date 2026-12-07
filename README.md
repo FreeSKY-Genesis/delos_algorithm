@@ -78,6 +78,13 @@ The network and loss live in `delos/model/`.  Checkpoints are self-contained
 state-dict bundles (`format_version`, `architecture`, encoder, classifier and
 metadata) and never contain pickled code.
 
+Implementation notes: the manuscript describes the pooling stage as global
+average pooling, while this release flattens the final feature map and applies
+an adaptive average pool to 2048 values (the reference implementation); the
+classifier is the equivalent single-logit sigmoid form of the manuscript's
+two-class softmax.  See
+[docs/paper_consistency.md](docs/paper_consistency.md) for the full mapping.
+
 ## Training
 
 Each sample is one pair of `n_views` folded light curves with a transit/noise
@@ -94,9 +101,12 @@ checkpoint is kept according to per-view accuracy.  The run directory receives
 
 Manuscript-stated values are used where stated (32 pairs per training batch,
 contrastive temperature 0.07, 100 views per pair, 4096 bins, 2048-d features,
-14 epochs).  Values the manuscript does not state (learning rates, warm-up,
-weight decay, early stopping) are documented release defaults, not the authors'
-tuned values.
+14 epochs).  The two stages use Adam, a linear warm-up over two epochs, and
+early stopping with a patience of five epochs; the manuscript states that
+warm-up and early stopping were used but not their lengths, so these values and
+the learning rates are documented release defaults, not the authors' tuned
+values.  The batch size counts pairs (32 pairs, i.e. 32 x 100 views); the
+paper's inference batch of 128 light curves is not part of this release.
 
 ## Quick start
 
@@ -217,8 +227,9 @@ docker run --rm -v "$PWD/data:/data" delos-algorithm \
 Each pair file is one FITS file with a primary HDU, a labels table in HDU 1
 (two values: `(1, 1)` for a transit pair, `(0, 0)` for a noise pair) and one
 `lc1 ... lcN` column per view in HDU 2, each with 4096 float32 values
-(phase-folded and normalised per curve).  Keep all views of a source in the
-same split.  The full description is in
+(phase-folded and z-score normalised per curve: zero mean and unit standard
+deviation, following Sect. 2.1.4 of the paper).  Keep all views of a source in
+the same split.  The full description is in
 [docs/data_format.md](docs/data_format.md).
 
 This release does not include the simulator or preprocessing code; the pairs
@@ -269,6 +280,7 @@ detrending and search code where appropriate) is welcome; see
 | [training](docs/training.md) | data preparation, two-stage loop and hyperparameters |
 | [data format](docs/data_format.md) | FITS pair layout |
 | [testing](docs/testing.md) | test coverage and how to run it |
+| [paper consistency](docs/paper_consistency.md) | mapping between the manuscript and this code |
 | [collaboration](docs/collaboration.md) | release scope and how to collaborate |
 
 ## Testing

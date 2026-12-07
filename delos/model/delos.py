@@ -1,6 +1,6 @@
 """DELOS network definitions.
 
-The architecture is the one used to train the released checkpoint:
+This is the DELOS reference network:
 
 * encoder: five 1D convolution blocks (1 -> 16 -> 32 -> 64 -> 128 -> 256
   channels), each block containing two Conv1d(kernel=5, padding=2) layers,
@@ -10,8 +10,8 @@ The architecture is the one used to train the released checkpoint:
   output (used only during training);
 * classifier: three fully connected layers (2048 -> 512 -> 512 -> 1 with
   batch normalisation, dropout and a sigmoid transit score).  The manuscript
-  writes the equivalent two-class softmax form (2048 -> 512 -> 512 -> 2); the
-  released checkpoint uses the single-logit sigmoid parametrisation.
+  writes the equivalent two-class softmax form (2048 -> 512 -> 512 -> 2); this
+  implementation uses the equivalent single-logit sigmoid parametrisation.
 
 Input contract: float32 arrays of shape [batch, 1, 4096] holding phase-folded,
 binned and per-curve z-score-normalised light curves.

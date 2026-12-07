@@ -29,6 +29,16 @@ The validation metrics are per-view accuracy, per-pair accuracy (mean score of
 the views) and ROC AUC.  The best checkpoint is kept according to the per-view
 validation accuracy.
 
+## Optimiser and schedule
+
+The two stages use Adam with betas (0.9, 0.999), eps 1e-8 and no weight
+decay, a linear learning-rate warm-up over two epochs, and early stopping with
+a patience of five epochs.  The manuscript states that warm-up and early
+stopping were used but does not give their lengths; these values are release
+defaults.  The batch size counts pairs (32 pairs per training batch, i.e. 32 x
+100 views); the inference batch of 128 light curves used for the paper's
+runtime measurements is not part of this release.
+
 ## Hyperparameters
 
 Values stated in the manuscript are used where it states them: 32 pairs per

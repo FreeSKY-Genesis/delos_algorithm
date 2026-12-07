@@ -136,8 +136,8 @@ def convert_legacy(encoder_path, classifier_path, output_path,
         "feature_dim": 2048,
         "n_views": 100,
         "normalization": "per-folded-curve z-score",
-        "note": "Intermediate checkpoint; not the final or best model. "
-                "Trained with the original internal configuration.",
+        "note": "Converted from the legacy full-object pickle of the "
+                "development code; migration helper only.",
         "source_encoder": str(encoder_path),
         "source_classifier": str(classifier_path),
     }

@@ -37,6 +37,19 @@ et al. (2020), derived from the SupContrast reference implementation
 (MIT licence).  The temperature is 0.07 by default.  The classifier is trained
 with binary cross-entropy.
 
+## Implementation notes relative to the manuscript
+
+* The manuscript describes the pooling stage as global average pooling; the
+  implementation flattens the final 256 x 125 feature map and applies
+  \texttt{AdaptiveAvgPool1d(2048)}.  The code is the reference implementation.
+* The classifier is written as a two-class softmax with cross-entropy in the
+  manuscript and implemented as the equivalent single-logit sigmoid with binary
+  cross-entropy, plus batch normalisation and dropout.
+* The supervised contrastive loss is averaged over anchors, while the
+  manuscript writes the summed form; the difference is a constant factor.
+
+See [paper_consistency.md](paper_consistency.md) for the full mapping.
+
 ## Checkpoints
 
 Checkpoints are versioned bundles (no pickled code):
