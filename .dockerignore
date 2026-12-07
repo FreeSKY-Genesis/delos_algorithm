@@ -1,0 +1,16 @@
+.git
+.github
+tests
+assets
+scripts
+runs
+data
+*.fit
+*.pt
+*.npz
+__pycache__
+*.pyc
+.pytest_cache
+build
+dist
+*.egg-info

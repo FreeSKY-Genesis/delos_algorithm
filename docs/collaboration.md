@@ -18,7 +18,9 @@ We are very happy to collaborate with individuals or teams who would like to
 * apply DELOS to other faint-signal detection problems, in time-domain
   astronomy or beyond.
 
-If you are interested, please open an issue in this repository or contact the
-corresponding author of the DELOS paper, Jian Ge (jge@shao.ac.cn), or the first
-author, Qingtian Liu (qtxplorer@shao.ac.cn).  We are glad to discuss data
-formats, training configurations and potential joint work.
+For collaborative projects we can share the simulator, detrending and search
+code where appropriate.  If you are interested, please open an issue in this
+repository or contact the corresponding author of the DELOS paper, Jian Ge
+(jge@shao.ac.cn), or the first author, Qingtian Liu
+(qtxplorer@shao.ac.cn).  We are glad to discuss data formats, training
+configurations and potential joint work.
