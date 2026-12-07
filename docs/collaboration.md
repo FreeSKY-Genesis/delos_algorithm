@@ -6,8 +6,9 @@ contrastive network and its training loop, and a blind-search implementation
 that builds and searches the score periodogram.
 
 This repository releases the **network and training** parts only.  The
-simulator, detrending and search/inference code are part of the team's
-scientific core and are not public.  Trained weights are not included either.
+simulator, detrending and search/inference code are maintained in the team's
+private repository, are part of the scientific core, and are not public.
+Trained weights are not included either.
 
 We very much welcome collaboration with individuals or teams from academia,
 industry, or any other organization who are interested in algorithm

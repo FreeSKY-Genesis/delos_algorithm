@@ -59,7 +59,8 @@ supplied.
 | configuration files, documentation and an 88-test suite | trained weights and intermediate checkpoints |
 
 The simulator, detrending and search/inference modules remain part of the
-team's scientific core and are not included in this public release.  Upon
+team's scientific core and are maintained in the team's private repository;
+they are not included in this public release.  Upon
 reasonable request, we are happy to share the simulator, light-curve
 detrending, and search code to support related research.  We very much welcome
 collaboration with individuals or teams from academia, industry, or any other
